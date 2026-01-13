@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Buddy</title>
+<header>
+  <h1>College Buddy</h1>
+  <p class="college-name">mhpg Degree College, jaunpur</p>
+</header>
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#0f172a;
+    color:#fff;
+    .college-name {
+  color: #00e5ff;
+  font-size: 14px;
+  margin-top: -10px;
+}
+}
+header{
+    background:#020617;
+    padding:15px;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+}
+section{
+    padding:20px;
+}
+.card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+input,button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+}
+button{
+    background:#06b6d4;
+    font-weight:bold;
+}
+.result{
+    margin-top:10px;
+    font-size:18px;
+    color:#22c55e;
+}
+h2{
+    margin-bottom:10px;
+}
+a{
+    color:#38bdf8;
+    text-decoration:none;
+    display:block;
+    margin:5px 0;
+}
+footer{
+    text-align:center;
+    padding:15px;
+    background:#020617;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>🎓 College Buddy</header>
+
+<section>
+
+<!-- SGPA / CGPA -->
+<div class="card">
+<h2>📊 SGPA / CGPA Calculator</h2>
+<input type="number" id="gpa" placeholder="Enter SGPA or CGPA">
+<button onclick="convert()">Convert to Percentage</button>
+<div class="result" id="percent"></div>
+</div>
+
+<!-- Attendance -->
+<div class="card">
+<h2>📅 Attendance Calculator</h2>
+<input type="number" id="total" placeholder="Total Classes">
+<input type="number" id="attended" placeholder="Attended Classes">
+<button onclick="attendance()">Calculate Attendance</button>
+<div class="result" id="attResult"></div>
+</div>
+
+<!-- Notes -->
+<div class="card">
+<h2>📚 Notes</h2>
+<a href="#">BCA Notes</a>
+<a href="#">BSc Notes</a>
+<a href="#">BA Notes</a>
+<a href="#">Previous Year Papers</a>
+</div>
+
+<!-- Career -->
+<div class="card">
+<h2>💼 Career & Jobs</h2>
+<a href="https://www.ncs.gov.in" target="_blank">Govt Jobs</a>
+<a href="https://internshala.com" target="_blank">Internships</a>
+<a href="https://www.naukri.com" target="_blank">Private Jobs</a>
+</div>
+
+</section>
+
+<footer>
+© 2026 College Buddy | Made by Aman Mishra
+</footer>
+
+<script>
+function convert(){
+    let gpa = document.getElementById("gpa").value;
+    if(gpa===""){
+        document.getElementById("percent").innerHTML="Enter value!";
+        return;
+    }
+    let percentage = (gpa * 9.5).toFixed(2);
+    document.getElementById("percent").innerHTML = "Percentage: " + percentage + "%";
+}
+
+function attendance(){
+    let total = document.getElementById("total").value;
+    let attended = document.getElementById("attended").value;
+    if(total==="" || attended===""){
+        document.getElementById("attResult").innerHTML="Fill all fields!";
+        return;
+    }
+    let per = ((attended/total)*100).toFixed(2);
+    document.getElementById("attResult").innerHTML = "Attendance: " + per + "%";
+}
+</script>
+
+</body>
+</html>
